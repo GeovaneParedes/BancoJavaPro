@@ -40,10 +40,10 @@ jobs:
 
     # OPCIONAL: Tenta rodar a classe App rapidinho só para ver se não dá crash de início
     # (Não é um teste interativo real, apenas checa se a JVM carrega as classes e o driver)
-    - name: Runtime Smoke Test
+    - name: Run Smoke Test (Simulação de Usuário)
       run: |
-        # O comando 'timeout 5' roda o app e mata ele depois de 5 segundos.
-        # Se o app crashar antes de 5s (ex: erro de driver), o CI falha.
-        # Se ele ficar esperando input (que é o normal), o timeout mata e consideramos sucesso.
-        timeout 5s java -cp .:lib/mysql-connector-j-8.3.0.jar App || true
-        echo "✅ App iniciou e conectou no banco sem explodir."
+        # O comando 'echo "3"' simula alguém digitando 3 e dando Enter.
+        # O pipe '|' joga esse 3 direto para o Scanner do Java.
+        echo "3" | java -cp .:lib/mysql-connector-j-8.3.0.jar App
+        
+        echo "✅ Teste automatizado: O sistema iniciou, leu a opção 3 e saiu sem erros."
